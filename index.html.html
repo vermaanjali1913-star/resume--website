@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjali Verma — Candidate Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,300..700,0..1&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEFE9;
+    --paper-alt:#E3E7DE;
+    --line:#C7CBB9;
+    --ink:#161F2B;
+    --ink-soft:#4B5563;
+    --navy:#17253B;
+    --navy-soft:#2A3B57;
+    --brass:#B0803A;
+    --brass-soft:#D8B583;
+    --teal:#3E6459;
+    --paper-shadow: rgba(23,37,59,0.08);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--navy);
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:500;
+  }
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- Layout shell ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:210px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Left rail ---------- */
+  .rail{
+    position:sticky;
+    top:0;
+    align-self:start;
+    height:100vh;
+    padding:34px 18px 34px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:34px;
+    border-right:1px solid var(--line);
+  }
+  @media (max-width:860px){
+    .rail{
+      position:sticky;
+      height:auto;
+      flex-direction:row;
+      align-items:center;
+      padding:14px 16px;
+      border-right:none;
+      border-bottom:1px solid var(--line);
+      background:var(--paper);
+      z-index:50;
+      overflow-x:auto;
+      gap:22px;
+    }
+  }
+  .badge{
+    width:38px;height:38px;
+    border:1.5px solid var(--navy);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--navy);
+    flex-shrink:0;
+  }
+  .rail-top{display:flex;align-items:center;gap:10px;}
+  .rail-top .name-mini{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    display:none;
+  }
+  @media (max-width:860px){
+    .rail-top .name-mini{display:block;}
+  }
+
+  nav.tabs{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    flex:1;
+  }
+  @media (max-width:860px){
+    nav.tabs{flex-direction:row;gap:16px;}
+  }
+  .tab-link{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 10px 9px 0;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    border-left:2px solid transparent;
+    transition:color .2s ease, border-color .2s ease, padding-left .2s ease;
+  }
+  @media (min-width:861px){
+    .tab-link{padding-left:14px;}
+  }
+  .tab-link .tag{
+    color:var(--line);
+    font-size:10px;
+  }
+  .tab-link:hover{color:var(--navy);}
+  .tab-link.active{
+    color:var(--navy);
+    border-left-color:var(--brass);
+    font-weight:500;
+  }
+  @media (max-width:860px){
+    .tab-link{border-left:none;border-bottom:2px solid transparent;padding:4px 0;}
+    .tab-link.active{border-bottom-color:var(--brass);}
+  }
+
+  .rail-foot{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  @media (max-width:860px){ .rail-foot{display:none;} }
+
+  /* progress track */
+  .progress-track{
+    width:2px;
+    background:var(--line);
+    height:60px;
+    position:relative;
+    margin-left:4px;
+  }
+  .progress-fill{
+    width:100%;
+    background:var(--brass);
+    position:absolute;
+    top:0; left:0;
+    height:0%;
+    transition:height .15s linear;
+  }
+  @media (max-width:860px){ .progress-track{display:none;} }
+
+  /* ---------- Main content ---------- */
+  main{padding:56px 48px 90px;}
+  @media (max-width:860px){ main{padding:38px 22px 70px;} }
+
+  section{
+    padding-top:70px;
+    margin-top:-70px;
+  }
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:10px; margin-top:0;}
+  .hero h1{
+    font-size:clamp(42px, 6vw, 72px);
+    line-height:.98;
+    letter-spacing:-.01em;
+    margin-top:14px;
+  }
+  .hero .role{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:20px;
+    color:var(--navy-soft);
+    margin-top:10px;
+  }
+  .hero .objective{
+    max-width:620px;
+    margin-top:22px;
+    color:var(--ink-soft);
+    font-size:15.5px;
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--paper-alt);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .pill:hover{border-color:var(--brass); transform:translateY(-1px);}
+  .pill svg{width:13px;height:13px;stroke:var(--navy);}
+
+  .stat-row{
+    display:flex;
+    gap:0;
+    margin-top:44px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .stat{
+    flex:1;
+    min-width:150px;
+    padding:20px 22px 20px 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:34px;
+    font-weight:600;
+    color:var(--brass);
+  }
+  .stat .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  /* ---------- Section headers ---------- */
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:28px;
+    padding-top:64px;
+  }
+  section:first-of-type .sec-head{padding-top:0;}
+  .sec-head h2{font-size:26px;}
+  .sec-head .file-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--line);
+    letter-spacing:.05em;
+  }
+  .rule{
+    height:1px;
+    background:var(--line);
+    border:none;
+    margin:0 0 28px;
+  }
+
+  /* ---------- Education timeline ---------- */
+  .timeline{
+    border-left:1.5px solid var(--line);
+    padding-left:26px;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+  }
+  .t-item{position:relative;}
+  .t-item::before{
+    content:'';
+    position:absolute;
+    left:-31.5px;
+    top:5px;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--brass);
+  }
+  .t-item .when{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--teal);
+    margin-bottom:4px;
+    display:block;
+  }
+  .t-item h3{font-size:18px;}
+  .t-item .place{color:var(--ink-soft); font-size:14px; margin-top:2px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    padding:5px 10px;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Case file card (project) ---------- */
+  .case-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:28px 30px;
+    position:relative;
+  }
+  .case-card::before{
+    content:'FIELD STUDY';
+    position:absolute;
+    top:-9px; left:24px;
+    background:var(--navy);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:.1em;
+    padding:3px 9px;
+    border-radius:3px;
+  }
+  .case-card h3{font-size:19px; margin-bottom:6px;}
+  .case-card .sub{color:var(--ink-soft); font-size:13.5px; margin-bottom:16px;}
+  .case-card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  .case-card li{margin-bottom:8px;}
+  .metric-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .metric{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    border:1px dashed var(--brass-soft);
+    color:var(--navy);
+    padding:6px 11px;
+    border-radius:3px;
+  }
+
+  /* ---------- Research quote block ---------- */
+  .research-block{
+    border-left:3px solid var(--brass);
+    padding:6px 0 6px 24px;
+  }
+  .research-block .paper-title{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--navy);
+    line-height:1.4;
+  }
+  .research-block .venue{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    margin-top:8px;
+    display:block;
+  }
+  .research-block p{color:var(--ink-soft); font-size:14.5px; margin-top:14px; max-width:640px;}
+
+  /* ---------- Leadership stat grid ---------- */
+  .lead-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:34px;
+    align-items:start;
+  }
+  @media (max-width:700px){ .lead-grid{grid-template-columns:1fr;} }
+  .lead-text h3{font-size:19px;margin-bottom:4px;}
+  .lead-text .place{color:var(--ink-soft); font-size:13.5px; margin-bottom:14px;display:block;}
+  .lead-text p{color:var(--ink-soft); font-size:14.5px;}
+  .lead-stats{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .lstat{
+    background:var(--navy);
+    color:var(--paper);
+    border-radius:6px;
+    padding:16px 16px;
+  }
+  .lstat .num{font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--brass-soft);}
+  .lstat .lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.04em; margin-top:4px; opacity:.85;}
+
+  /* ---------- Community ---------- */
+  .community p{color:var(--ink-soft); font-size:14.5px; max-width:660px;}
+  .community .hours{
+    display:inline-flex;
+    align-items:baseline;
+    gap:6px;
+    margin-top:14px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .community .hours .num{font-family:'Fraunces',serif; font-size:26px; color:var(--brass); font-weight:600;}
+  .community .hours .lbl{font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em;}
+
+  /* ---------- Certifications ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  @media (max-width:760px){ .cert-grid{grid-template-columns:1fr;} }
+  .cert-card{
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px;
+    background:var(--paper);
+  }
+  .cert-card .eyebrow{display:block; margin-bottom:8px;}
+  .cert-card h3{font-size:15.5px; line-height:1.3;}
+  .cert-card .chips{margin-top:12px;}
+
+  /* ---------- Skills ---------- */
+  .skills-wrap{display:flex; flex-direction:column; gap:28px;}
+  .skill-group .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--teal);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:block;
+  }
+  .tag-cloud{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-size:13px;
+    padding:7px 13px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--paper-alt);
+    color:var(--ink);
+  }
+  .tag.core{border-color:var(--brass-soft); background:transparent;}
+
+  /* ---------- Languages ---------- */
+  .lang-row{display:flex;gap:12px;}
+  .lang-pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:8px 16px;
+    border:1px solid var(--navy);
+    border-radius:20px;
+    color:var(--navy);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:90px;
+    padding-top:36px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  footer h2{font-size:26px; max-width:400px;}
+  footer .foot-contact{display:flex; flex-direction:column; gap:6px; align-items:flex-end;}
+  footer a.mail-cta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--navy);
+    border-bottom:1px solid var(--brass);
+    padding-bottom:2px;
+    text-decoration:none;
+  }
+  .fine-print{
+    margin-top:40px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    text-align:center;
+    letter-spacing:.04em;
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="rail-top">
+      <div class="badge">AV</div>
+      <span class="name-mini">ANJALI VERMA</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a class="tab-link" href="#profile"><span class="tag">§</span>Profile</a>
+      <a class="tab-link" href="#education"><span class="tag">§</span>Education</a>
+      <a class="tab-link" href="#project"><span class="tag">§</span>Field Study</a>
+      <a class="tab-link" href="#research"><span class="tag">§</span>Research</a>
+      <a class="tab-link" href="#leadership"><span class="tag">§</span>Leadership</a>
+      <a class="tab-link" href="#community"><span class="tag">§</span>Community</a>
+      <a class="tab-link" href="#certifications"><span class="tag">§</span>Certifications</a>
+      <a class="tab-link" href="#skills"><span class="tag">§</span>Skills</a>
+      <a class="tab-link" href="#contact"><span class="tag">§</span>Contact</a>
+    </nav>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="rail-foot">
+      NEW DELHI, IN<br>
+      DOSSIER REV. 2026
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <section class="hero" id="profile">
+      <span class="eyebrow">Candidate Dossier · Summer Internship 2026</span>
+      <h1>Anjali<br>Verma</h1>
+      <div class="role">PGDM Candidate — Marketing &amp; Strategy, SRISIIM</div>
+      <p class="objective">A results-driven PGDM candidate who turns ambiguous data into decisions — with grounding in market research, digital marketing, and team leadership. Looking for a Summer 2026 internship in Marketing, Business Development, HR, Business Analytics, Operations, or Management Trainee tracks, bringing quantitative rigor, creative strategy, and a record of leading people under pressure.</p>
+
+      <div class="contact-row">
+        <a class="pill" href="mailto:Verma.anjali1913@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+          Verma.anjali1913@gmail.com
+        </a>
+        <a class="pill" href="tel:+918849489931">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 012-2z"/></svg>
+          +91 88494 89931
+        </a>
+        <a class="pill" href="https://www.linkedin.com/in/anjali-verma-50b721387" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 13v4"/></svg>
+          LinkedIn
+        </a>
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+          New Delhi, India
+        </span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="num mono" data-count="100">0</div><div class="lbl">Survey responses analyzed</div></div>
+        <div class="stat"><div class="num mono" data-count="30">0</div><div class="lbl">Cadets led as SUO</div></div>
+        <div class="stat"><div class="num mono" data-count="15">0</div><div class="lbl">% nationwide, NCC &lsquo;C&rsquo; certified*</div></div>
+        <div class="stat"><div class="num mono" data-count="48">0</div><div class="lbl">Hrs, digital marketing training</div></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head"><h2>Education</h2><span class="file-tag">// academic record</span></div>
+      <div class="timeline reveal">
+        <div class="t-item">
+          <span class="when">2025 — 2027</span>
+          <h3>PGDM, Marketing &amp; Strategy</h3>
+          <span class="place">SRISIIM, New Delhi</span>
+          <div class="chips">
+            <span class="chip">Marketing Management</span>
+            <span class="chip">Business Analytics</span>
+            <span class="chip">Operations Management</span>
+            <span class="chip">Strategic Management</span>
+            <span class="chip">Organizational Behaviour</span>
+            <span class="chip">Financial Accounting</span>
+            <span class="chip">Business Communication</span>
+          </div>
+        </div>
+        <div class="t-item">
+          <span class="when">2022 — 2025</span>
+          <h3>B.A. English Honours</h3>
+          <span class="place">Gujarat University, Ahmedabad — Major: English Language &amp; Literature</span>
+        </div>
+        <div class="t-item">
+          <span class="when">2018 — 2019</span>
+          <h3>12th — Humanities</h3>
+          <span class="place">Army Public School, Ahmedabad</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="sec-head"><h2>Academic Field Study</h2><span class="file-tag">// applied research</span></div>
+      <div class="case-card reveal">
+        <h3>Customer Satisfaction Analysis — Delhi Metro Rail Corporation</h3>
+        <div class="sub">2025 · Independent primary research</div>
+        <ul>
+          <li>Designed and deployed a structured primary research survey via Google Forms; collected and cleaned 100+ consumer responses to ensure data integrity and statistical reliability.</li>
+          <li>Ran a multi-dimensional satisfaction analysis across five service parameters — quality, punctuality, safety, cleanliness, and overall commuter experience — using MS Excel pivot tables and data visualization.</li>
+        </ul>
+        <div class="metric-row">
+          <span class="metric">100+ responses</span>
+          <span class="metric">5 parameters</span>
+          <span class="metric">Excel pivot analysis</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="sec-head"><h2>Research &amp; Publications</h2><span class="file-tag">// peer presented</span></div>
+      <div class="research-block reveal">
+        <span class="paper-title">"Why Ventures Scale, Stall, or Collapse in Fast-Advancing Industries"</span>
+        <span class="venue">Presented at BITS 2026 — International Conference on Business Innovation, Transformation &amp; Sustainability, SGT University</span>
+        <p>The paper examines what separates startups that scale from those that stall or collapse, looking at growth drivers, scalability constraints, and long-term sustainability in fast-moving industries.</p>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <div class="sec-head"><h2>Leadership Experience</h2><span class="file-tag">// command record</span></div>
+      <div class="lead-grid reveal">
+        <div class="lead-text">
+          <h3>Senior Under Officer — National Cadet Corps</h3>
+          <span class="place">Army Wing · 2019 — 2022</span>
+          <p>Commanded a platoon across multiple training camps, building cross-functional leadership, crisis decision-making, and operational coordination under pressure — skills that translate directly to fast-paced business environments.</p>
+        </div>
+        <div class="lead-stats">
+          <div class="lstat"><div class="num">Grade A</div><div class="lbl">NCC &lsquo;B&rsquo; Certificate</div></div>
+          <div class="lstat"><div class="num">Grade A</div><div class="lbl">NCC &lsquo;C&rsquo; Certificate</div></div>
+          <div class="lstat"><div class="num">Top 15%</div><div class="lbl">of cadets nationwide</div></div>
+          <div class="lstat"><div class="num">30+ / 5+</div><div class="lbl">Cadets led · CATC camps</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="sec-head"><h2>Community Engagement</h2><span class="file-tag">// SUPA · volunteer</span></div>
+      <div class="community reveal">
+        <p>Volunteered with Mobile Creches, an NGO providing daycare, education, and nutrition support to children of construction workers and marginalised communities — assisting with structured educational and recreational activities, and working alongside NGO staff and fellow volunteers to strengthen communication, empathy, and cross-cultural teamwork.</p>
+        <div class="hours"><span class="num">30</span><span class="lbl">Hours · Community Service</span></div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="sec-head"><h2>Certifications &amp; Training</h2><span class="file-tag">// continuing education</span></div>
+      <div class="cert-grid reveal">
+        <div class="cert-card">
+          <span class="eyebrow">2026 · Udemy · 48 Hrs</span>
+          <h3>Full Digital Marketing Course</h3>
+          <div class="chips">
+            <span class="chip">SEO</span><span class="chip">Social Media</span><span class="chip">Paid Ads</span><span class="chip">GTM</span><span class="chip">CRO</span>
+          </div>
+        </div>
+        <div class="cert-card">
+          <span class="eyebrow">Applied Analytics</span>
+          <h3>MS Excel for Data Analysis</h3>
+          <div class="chips">
+            <span class="chip">Pivot Tables</span><span class="chip">VLOOKUP</span><span class="chip">Charts</span><span class="chip">Statistical Fn.</span>
+          </div>
+        </div>
+        <div class="cert-card">
+          <span class="eyebrow">Applied AI</span>
+          <h3>AI Tools Proficiency</h3>
+          <div class="chips">
+            <span class="chip">Prompt Engineering</span><span class="chip">ChatGPT</span><span class="chip">Claude AI</span><span class="chip">Gemini</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Skills &amp; Competencies</h2><span class="file-tag">// working toolkit</span></div>
+      <div class="skills-wrap reveal">
+        <div class="skill-group">
+          <span class="label">Technical Skills</span>
+          <div class="tag-cloud">
+            <span class="tag">MS Excel</span><span class="tag">MS PowerPoint</span><span class="tag">MS Word</span>
+            <span class="tag">Google Workspace</span><span class="tag">Canva</span><span class="tag">ChatGPT</span>
+            <span class="tag">Claude AI</span><span class="tag">Gemini</span><span class="tag">Prompt Engineering</span>
+            <span class="tag">AI Research Tools</span><span class="tag">Digital Marketing</span>
+            <span class="tag">SEO</span><span class="tag">GTM</span><span class="tag">Google Ads</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="label">Core Competencies</span>
+          <div class="tag-cloud">
+            <span class="tag core">Strategic Thinking</span><span class="tag core">Analytical Thinking</span>
+            <span class="tag core">Market Research</span><span class="tag core">Leadership</span>
+            <span class="tag core">Team Management</span><span class="tag core">Communication</span>
+            <span class="tag core">Negotiation</span><span class="tag core">Problem Solving</span>
+            <span class="tag core">Project Coordination</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="label">Languages</span>
+          <div class="lang-row">
+            <span class="lang-pill">English</span>
+            <span class="lang-pill">Hindi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="reveal">
+      <h2>Open to Summer 2026 internship conversations in Marketing, Analytics, HR &amp; Ops.</h2>
+      <div class="foot-contact">
+        <a class="mail-cta" href="mailto:Verma.anjali1913@gmail.com">Verma.anjali1913@gmail.com</a>
+        <span class="mono" style="font-size:12px;color:var(--ink-soft);">+91 88494 89931</span>
+        <a class="mail-cta" href="https://www.linkedin.com/in/anjali-verma-50b721387" target="_blank" rel="noopener" style="border-bottom:none;">LinkedIn ↗</a>
+      </div>
+    </footer>
+
+    <div class="fine-print">* fewer than 15% of cadets nationwide earned the NCC &lsquo;C&rsquo; Certificate at Grade A</div>
+
+  </main>
+</div>
+
+<script>
+  // Scroll-spy for tab rail
+  const tabLinks = Array.from(document.querySelectorAll('.tab-link'));
+  const sections = tabLinks.map(l => document.querySelector(l.getAttribute('href')));
+
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 120;
+    sections.forEach((s,i) => { if (s && s.offsetTop <= y) idx = i; });
+    tabLinks.forEach((l,i) => l.classList.toggle('active', i === idx));
+
+    // progress fill
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    const fill = document.getElementById('progressFill');
+    if (fill) fill.style.height = Math.min(pct,100) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // Count-up stats
+  function animateCount(el){
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const suffix = target === 100 || target === 30 ? '+' : (target === 15 ? '' : '');
+    const duration = 900;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now-start)/duration, 1);
+      const val = Math.round(target * p);
+      el.textContent = val + (p===1 && (target===100||target===30) ? '+' : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    if (prefersReduced) { el.textContent = target + ((target===100||target===30)?'+':''); }
+    else requestAnimationFrame(tick);
+  }
+  const countEls = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); io2.unobserve(e.target); } });
+    }, {threshold:0.4});
+    countEls.forEach(el => io2.observe(el));
+  } else {
+    countEls.forEach(animateCount);
+  }
+</script>
+
+</body>
+</html>
